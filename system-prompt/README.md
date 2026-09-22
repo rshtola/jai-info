@@ -7,3 +7,4 @@ Currently contains these pages:
 - [prompt-format.md](prompt-format.md) describes the system prompt format presently used on janitorai.
 - [multi-persona.md](multi-persona.md) describes the changes made to this prompt when a user changes personas mid-chat.
 - [forbidden-words.md](forbidden-words.md) describes the way Janitor handles the "forbidden words or phrases" configuration option.
+- [write-for-me.md](write-for-me.md) describes the prompts used when using Janitor's "write for me" feature.
