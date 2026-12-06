@@ -1,6 +1,6 @@
 # System Prompt Formatting
 
-This page documents the system prompt formatting observed in use by janitorai when using a proxy as of April 2026. It's possible that this will change without notice or warning, as this is generally considered an internal implementation detail.
+This page documents the system prompt formatting observed in use by janitorai when using a proxy as of December 2026. It's possible that this will change without notice or warning, as this is generally considered an internal implementation detail.
 
 # The system prompt
 
@@ -25,7 +25,6 @@ The format, derived from inspecting requests made by janitorai, is as follows:
 <Scenario>%%SCENARIO%%</Scenario>
 <UserPersona>%%USERPERSONA%%</UserPersona>
 <example_dialogs>%%DIALOGUES%%</example_dialogs>
-<summary>%%SUMMARY%%</summary>
 %%LOREBOOKENTRIES%%
 ```
 
@@ -35,10 +34,9 @@ Sections that are left blank are omitted entirely, so if you don't put anything 
 
 The `%%LOREBOOKENTRIES%%` shown here is the default location; it's possible to configure lorebook entries to be elsewhere, earlier in the prompt, if you wish. This is controlled in the lorebook editor.
 
-Of these sections, three are controlled by the user:
+Of these sections, these are controlled by the user:
 - The custom prompt (which is first, and therefore has the most primacy)
 - The user persona
-- The chat summary
 
 The other sections are controlled by the bot creator:
 - The scenario
@@ -51,3 +49,17 @@ In other words, this means that the user has control of the "first-instruction" 
 ### A note on tags
 
 The faux-HTML tags are a technique recommended by LLM developers to organize information and encapsulate it for the LLM. Janitorai puts tags around the character definition, scenario, example dialogues, user persona, and chat summary, but it notably does *not* put any tags around the lorebook entries or the user's custom prompt. You can add tags to your lorebook entries if you would like, it might help to keep the LLM on-task, but I haven't experimented with that much. I personally tend to just write lorebook entries in `Label: Description goes here` format, so that they are fairly self-contained without needing the extra tokens brought in by HTML-like tags.
+
+# Chat Summary
+
+Formerly placed in the system prompt, as of 2026-12-05, the chat memory has been moved. It is now placed at the *beginning* of the latest user-mode message, in a new `<context>` section, like so:
+
+```
+<context>
+<summary>%%SUMMARY%%</summary>
+</context>
+
+%%USER MESSAGE%%
+```
+
+It is unclear to me at this time if anything else can ever end up in the "context" section.

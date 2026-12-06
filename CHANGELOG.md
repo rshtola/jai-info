@@ -1,3 +1,4 @@
+- 2026-12-5: Updated system prompt section to reflect the recent move of the chat summary to the final user-mode message.
 - 2026-9-21: Added notes on write-for-me; added my modifications to Elise's NAP prompt.
 - 2026-8-21: Added link to sp-info.
 - 2026-7-17: Added a section to the system-prompt folder on the forbidden words/phrases configuration.
